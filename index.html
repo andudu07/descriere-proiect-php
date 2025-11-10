@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinema Transilvania — Arhitectura aplicației</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#ff6b6b;--muted:#98a0b3;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; margin:0; background:linear-gradient(180deg,#071026 0%, #081327 60%); color:#e6eef8; line-height:1.5}
+    header{padding:28px 32px; display:flex; align-items:center; gap:20px; border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo img{width:56px; height:56px; border-radius:10px; object-fit:cover}
+    nav{margin-left:auto}
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600}
+    nav a.active{color:#fff}
+    main{padding:28px 32px; max-width:1000px; margin:auto}
+    section{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:26px; border-radius:12px; margin-bottom:24px}
+    h1,h2{margin-top:0}
+    p.lead{color:var(--muted); margin-bottom:18px}
+    ul{margin-left:18px}
+    table{width:100%; border-collapse:collapse; margin-top:15px}
+    th,td{padding:8px 10px; text-align:left; border-bottom:1px dashed rgba(255,255,255,0.03)}
+    footer{padding:18px 32px; color:var(--muted); border-top:1px solid rgba(255,255,255,0.03)}
+    .uml-diagram{display:flex; justify-content:center; padding:20px 0}
+    .uml-diagram img{max-width:100%; height:auto; border-radius:10px; box-shadow:0 0 20px rgba(0,0,0,0.3)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="logo.png" alt="Logo Cinema Transilvania"></div>
+      <div>
+        <div style="font-weight:800; font-size:18px">Cinema Transilvania</div>
+        <div style="font-size:12px; color:var(--muted)">Descriere arhitectură aplicație web (PHP + MySQL)</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#arhitectura" class="active">Arhitectura</a>
+      <a href="#roluri">Roluri</a>
+      <a href="#procese">Procese</a>
+      <a href="#baza-de-date">Baza de date</a>
+      <a href="#diagrama-uml">Diagrama UML</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="arhitectura">
+      <h1>Arhitectura aplicației</h1>
+      <p class="lead">„Cinema Transilvania” este o aplicație web pentru administrarea unui cinematograf, construită pe arhitectura PHP + MySQL. Sistemul este organizat pe trei straturi principale:</p>
+      <ul>
+        <li><strong>Prezentare:</strong> interfața web în HTML, CSS și JavaScript, accesată de utilizatori.</li>
+        <li><strong>Logică aplicație:</strong> codul PHP care gestionează fluxurile de date și regulile de afaceri.</li>
+        <li><strong>Persistență:</strong> baza de date MySQL pentru stocarea informațiilor despre filme, utilizatori și rezervări.</li>
+      </ul>
+    </section>
+
+    <section id="roluri">
+      <h2>Roluri și entități</h2>
+      <p>Aplicația definește mai multe categorii de utilizatori, fiecare cu permisiuni specifice:</p>
+      <ul>
+        <li><strong>Administrator:</strong> gestionează utilizatori, filme, săli și sesiuni.</li>
+        <li><strong>Casier:</strong> procesează vânzări și rezervări.</li>
+        <li><strong>Client:</strong> vizualizează filme și rezervă bilete.</li>
+      </ul>
+      <p>Entitățile principale sunt:</p>
+      <ul>
+        <li><strong>Utilizatori</strong> – conturi și roluri.</li>
+        <li><strong>Filme</strong> – titlu, durată, sinopsis, rating.</li>
+        <li><strong>Săli</strong> – denumire, capacitate.</li>
+        <li><strong>Sesiuni</strong> – proiecții programate.</li>
+        <li><strong>Bilete</strong> – rezervări asociate sesiunilor.</li>
+      </ul>
+    </section>
+
+    <section id="procese">
+      <h2>Procese principale</h2>
+      <ul>
+        <li>Autentificarea utilizatorului și verificarea rolului.</li>
+        <li>Adăugarea/actualizarea filmelor și programelor.</li>
+        <li>Rezervarea și emiterea biletelor de către clienți.</li>
+        <li>Înregistrarea tranzacțiilor în baza de date.</li>
+      </ul>
+    </section>
+
+    <section id="baza-de-date">
+      <h2>Baza de date (descriere succintă)</h2>
+      <p>Baza de date MySQL conține tabele relaționate prin chei externe:</p>
+      <table>
+        <thead>
+          <tr><th>Tabel</th><th>Descriere</th><th>Relații</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>users</strong></td><td>Informații despre utilizatori</td><td>role_id → roles.id</td></tr>
+          <tr><td><strong>roles</strong></td><td>Roluri definite (admin, casier, client)</td><td>—</td></tr>
+          <tr><td><strong>movies</strong></td><td>Filmele disponibile</td><td>—</td></tr>
+          <tr><td><strong>halls</strong></td><td>Detalii despre săli</td><td>—</td></tr>
+          <tr><td><strong>sessions</strong></td><td>Proiecții programate</td><td>movie_id → movies.id, hall_id → halls.id</td></tr>
+          <tr><td><strong>tickets</strong></td><td>Bilete vândute sau rezervate</td><td>session_id → sessions.id, user_id → users.id</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section id="diagrama-uml">
+      <h2>Diagrama UML</h2>
+      <p>Diagrama UML de mai jos ilustrează relațiile dintre principalele entități ale sistemului „Cinema Transilvania”.</p>
+      <div class="uml-diagram">
+        <img src="uml-diagrama.png" alt="Diagrama UML Cinema Transilvania">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
